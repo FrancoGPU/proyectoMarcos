@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica UTP - Contactar Médico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="cliente.html">🏥 Clínica UTP</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="cliente.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="citas.html">Mis Citas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="historial.html">Historial</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contacto.html">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <button id="themeToggle" class="btn btn-outline-light me-2">🌙</button>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">Cerrar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container mt-4">
+            <h1><span class="emoji">💬</span> Contactar Médico</h1>
+            <p class="text-muted mb-4">Comunícate con tu equipo médico de forma segura y confidencial.</p>
+
+            <div class="row">
+                <!-- Panel de Chat -->
+                <div class="col-lg-8">
+                    <div class="card chat-container">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="doctor-avatar me-3">
+                                    <span>👨‍⚕️</span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Dr. Carlos Martínez</h6>
+                                    <small class="text-muted">Cardiología</small>
+                                </div>
+                            </div>
+                            <div class="status-indicator">
+                                <span class="badge bg-success">En línea</span>
+                            </div>
+                        </div>
+                        <div class="card-body chat-messages" id="chatMessages">
+                            <!-- Mensaje del médico -->
+                            <div class="message doctor-message">
+                                <div class="message-avatar">👨‍⚕️</div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <strong>Dr. Martínez</strong>
+                                        <small class="text-muted">Hace 2 horas</small>
+                                    </div>
+                                    <p>Buenos días. He revisado sus últimos resultados de laboratorio y todo se ve muy bien. Su presión arterial está controlada con el tratamiento actual.</p>
+                                </div>
+                            </div>
+
+                            <!-- Mensaje del paciente -->
+                            <div class="message patient-message">
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <strong>Yo</strong>
+                                        <small class="text-muted">Hace 1 hora</small>
+                                    </div>
+                                    <p>Muchas gracias doctor. ¿Puedo continuar con mis ejercicios de caminata diarios?</p>
+                                </div>
+                                <div class="message-avatar">👤</div>
+                            </div>
+
+                            <!-- Mensaje del médico -->
+                            <div class="message doctor-message">
+                                <div class="message-avatar">👨‍⚕️</div>
+                                <div class="message-content">
+                                    <div class="message-header">
+                                        <strong>Dr. Martínez</strong>
+                                        <small class="text-muted">Hace 30 min</small>
+                                    </div>
+                                    <p>Por supuesto, es excelente que mantenga la rutina de ejercicio. Le recomiendo continuar con 30 minutos de caminata diaria. Si siente alguna molestia, no dude en contactarme.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <form id="chatForm" class="d-flex gap-2">
+                                <input type="text" class="form-control" id="messageInput" placeholder="Escriba su mensaje aquí..." autocomplete="off">
+                                <button type="button" class="btn btn-outline-secondary" onclick="adjuntarArchivo()">
+                                    📎
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    Enviar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Lateral -->
+                <div class="col-lg-4">
+                    <!-- Médicos Disponibles -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">👨‍⚕️ Mis Médicos</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="doctor-list">
+                                <div class="doctor-item active" onclick="cambiarChat('martinez')">
+                                    <div class="doctor-avatar">👨‍⚕️</div>
+                                    <div class="doctor-info">
+                                        <strong>Dr. Martínez</strong>
+                                        <small>Cardiología</small>
+                                        <div class="last-message">Su presión arterial está...</div>
+                                    </div>
+                                    <div class="doctor-status">
+                                        <span class="status-dot online"></span>
+                                        <small>30m</small>
+                                    </div>
+                                </div>
+                                <div class="doctor-item" onclick="cambiarChat('lopez')">
+                                    <div class="doctor-avatar">👩‍⚕️</div>
+                                    <div class="doctor-info">
+                                        <strong>Dra. López</strong>
+                                        <small>Dermatología</small>
+                                        <div class="last-message">Los resultados de su...</div>
+                                    </div>
+                                    <div class="doctor-status">
+                                        <span class="status-dot away"></span>
+                                        <small>2h</small>
+                                    </div>
+                                </div>
+                                <div class="doctor-item" onclick="cambiarChat('garcia')">
+                                    <div class="doctor-avatar">👨‍⚕️</div>
+                                    <div class="doctor-info">
+                                        <strong>Dr. García</strong>
+                                        <small>Medicina General</small>
+                                        <div class="last-message">Recuerde tomar sus...</div>
+                                    </div>
+                                    <div class="doctor-status">
+                                        <span class="status-dot offline"></span>
+                                        <small>1d</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consulta Rápida -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">⚡ Consulta Rápida</h6>
+                        </div>
+                        <div class="card-body">
+                            <form id="consultaRapidaForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Tipo de consulta</label>
+                                    <select class="form-select" id="tipoConsulta">
+                                        <option value="">Seleccionar tipo</option>
+                                        <option value="urgente">🚨 Urgente</option>
+                                        <option value="seguimiento">📋 Seguimiento</option>
+                                        <option value="receta">💊 Renovar receta</option>
+                                        <option value="resultados">🧪 Consultar resultados</option>
+                                        <option value="cita">📅 Agendar cita</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Mensaje</label>
+                                    <textarea class="form-control" rows="4" placeholder="Describa su consulta..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Enviar Consulta
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Información de Contacto -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">📞 Contacto de Emergencia</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="emergency-info">
+                                <div class="mb-3">
+                                    <strong>🚨 Emergencias 24/7</strong>
+                                    <br><a href="tel:+51999999999" class="text-decoration-none">+51 999 999 999</a>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>🏥 Admisión</strong>
+                                    <br><a href="tel:+51888888888" class="text-decoration-none">+51 888 888 888</a>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>📧 Email</strong>
+                                    <br><a href="mailto:contacto@clinicautp.edu.pe" class="text-decoration-none">contacto@clinicautp.edu.pe</a>
+                                </div>
+                                <div class="alert alert-warning alert-sm">
+                                    <small><strong>Nota:</strong> Para emergencias médicas graves, llame al 911 o diríjase a la sala de emergencias más cercana.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para adjuntar archivos -->
+    <div class="modal fade" id="adjuntarModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📎 Adjuntar Archivo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar archivo</label>
+                        <input type="file" class="form-control" id="archivoInput" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                        <small class="text-muted">Formatos permitidos: PDF, JPG, PNG, DOC, DOCX (máx. 5MB)</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción (opcional)</label>
+                        <input type="text" class="form-control" placeholder="Ej: Resultados de examen de sangre">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="enviarArchivo()">Adjuntar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/cliente.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>

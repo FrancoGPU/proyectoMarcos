@@ -1,0 +1,28 @@
+{
+  "pacientes": [
+    {"id": 1, "nombre": "Juan Pérez", "edad": 45, "diagnostico": "Hipertensión"},
+    {"id": 2, "nombre": "María García", "edad": 32, "diagnostico": "Gripe"},
+    {"id": 3, "nombre": "Carlos López", "edad": 28, "diagnostico": "Fractura"},
+    {"id": 4, "nombre": "Ana Rodríguez", "edad": 50, "diagnostico": "Diabetes"}
+  ],
+  "empleados": [
+    {"id": 1, "nombre": "Dr. Elena Martínez", "rol": "Médico", "departamento": "Cardiología"},
+    {"id": 2, "nombre": "Enfermera Laura Sánchez", "rol": "Enfermera", "departamento": "Urgencias"},
+    {"id": 3, "nombre": "Admin Rosa Díaz", "rol": "Administrador", "departamento": "Administración"}
+  ],
+  "estadisticas": {
+    "totalPacientes": 4,
+    "totalEmpleados": 3,
+    "pacientesPorDiagnostico": {
+      "Hipertensión": 1,
+      "Gripe": 1,
+      "Fractura": 1,
+      "Diabetes": 1
+    },
+    "empleadosPorRol": {
+      "Médico": 1,
+      "Enfermera": 1,
+      "Administrador": 1
+    }
+  }
+}
